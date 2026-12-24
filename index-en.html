@@ -547,6 +547,65 @@ select.filter-select:hover{border-color:var(--blue,#009EDB)}
   img,svg{ -webkit-user-drag:none; user-drag:none; }
 </style>
 </head>
+<style id="mobile-css">
+.nav-burger{display:none}
+@media (max-width:900px){
+  .masthead{padding:8px 14px;gap:8px}
+  .un-logo-img{height:34px}
+  .pbf-logo-img{height:44px;width:auto}
+  .mk-right{gap:8px;min-width:0}
+  .mk-right>span:first-child{display:none}
+  .mk-lang-dropdown{margin-left:4px}
+  .tab-nav{flex-direction:column;align-items:stretch;padding:0;max-height:100vh;max-height:100dvh;overflow-y:auto;z-index:40}
+  .nav-burger{display:flex;align-items:center;gap:10px;width:100%;min-height:50px;padding:0 16px;background:none;border:0;color:#fff;font:700 15px inherit;font-family:inherit;cursor:pointer}
+  .nav-burger i{font-style:normal;font-size:22px}
+  .tab-nav>:not(.nav-burger){display:none}
+  .tab-nav.menu-open>.tab-btn{display:flex}
+  .tab-nav.menu-open>.nav-dropdown{display:block}
+  .tab-nav .dropdown-toggle{display:flex}
+  .tab-nav>.tab-btn{align-items:center}
+  .tab-nav>.tab-btn,.tab-nav .dropdown-toggle{width:100%;min-height:48px;padding:12px 16px;text-align:left;white-space:normal;border-bottom:1px solid rgba(255,255,255,.2);border-left:4px solid transparent}
+  .tab-nav>.tab-btn.active{border-left-color:#fff}
+  .dropdown-toggle .caret{margin-left:auto}
+  .tab-nav .dropdown-panel{display:none;position:static;width:100%;margin:0;transform:none;transition:none;box-shadow:none}
+  .tab-nav .nav-dropdown.open .dropdown-panel{display:block;opacity:1;visibility:visible;transform:none;pointer-events:auto}
+  .dropdown-item{min-height:56px}
+  .ddi-photo{width:56px;height:56px}
+  .dropdown-item-text{padding:14px}
+  section{padding:32px 16px}
+  .hero{padding:28px 16px 90px}
+  .hero-eyebrow{padding:28px 16px 14px;font-size:13px}
+  h1.hero-title{font-size:24px}
+  .hero-link-row{padding:12px 16px 0}
+  .hero-stat{padding-right:18px;margin-right:18px}
+  .subtab-btn{min-height:44px}
+  .ind-grid,.theme-grid,.act-grid,.chart-row,.sp-layout,.jm .layout,.jm .layout.has-filter{grid-template-columns:minmax(0,1fr)!important}
+  .gen-map-wrap{flex-direction:column;align-items:stretch}
+  .gen-filters{flex:none;width:100%}
+  .map-card,.chart-card{padding-left:12px;padding-right:12px;min-width:0}
+  .bar-row{flex-wrap:wrap}
+  .bar-row .bl-name,.theme-bl-name{width:100%!important}
+  .bar-row .bar-track{min-width:0}
+  .jm .panel{max-height:420px}
+  .jm .bar{grid-template-columns:80px minmax(0,1fr) 30px}
+  .jm .chk-group{flex-wrap:wrap}
+  input,select{font-size:16px!important}
+  img,video,svg{max-width:100%}
+  #tooltip,#jm-tip{max-width:calc(100vw - 24px);min-width:0}
+  #jm-tip ul{columns:1}
+  footer{padding:24px 16px 90px}
+  .back-to-top-wrap{right:12px;bottom:12px}
+  p:not(.map-caption),li,.act-card,.tl-content{text-align:left!important}
+  .subtab-nav{flex-wrap:nowrap;overflow-x:auto;gap:6px;-webkit-overflow-scrolling:touch}
+  .subtab-btn{flex:none;white-space:nowrap;padding:11px 14px}
+  .hero{padding-bottom:70px}
+  .mk-lang-toggle{min-width:44px;min-height:44px;justify-content:center}
+  .ddi-desc,.theme-desc,.theme-count,.oc-label,.oc-sub,.map-caption,.gen-legend-note,.tf-stat span,.tl-date,.bar-row .bl-val,.ind-card p,.hero-ext-link .hel-label,.hero-stat .lbl,.gphoto span{font-size:12px!important}
+}
+@media (hover:none) and (max-width:900px){
+  #tooltip,#jm-tip,.ind-tip{position:fixed!important;left:12px!important;right:12px!important;top:auto!important;bottom:12px!important;width:auto;max-width:none;max-height:50vh;overflow:hidden;pointer-events:none}
+}
+</style>
 <body>
 
 <div class="masthead">
@@ -557,7 +616,7 @@ select.filter-select:hover{border-color:var(--blue,#009EDB)}
     </button>
     <div class="mk-lang-panel" role="menu">
       <a href="index-ht.html" data-flag-class="flag-ht" lang="ht" hreflang="ht" role="menuitem"><span class="lang-flag flag-ht"></span><span>Ayisyen</span></a>
-      <a href="index.html" data-flag-class="flag-fr" lang="fr" hreflang="fr" role="menuitem"><span class="lang-flag flag-fr"></span><span>Français</span></a>
+      <a href="index-fr.html" data-flag-class="flag-fr" lang="fr" hreflang="fr" role="menuitem"><span class="lang-flag flag-fr"></span><span>Français</span></a>
     </div>
   </div></div>
 </div>
@@ -2472,7 +2531,7 @@ if(langDropdown){
   // Le drapeau affiché dépend de la PAGE actuelle (et non d'un clic) :
   // chaque fichier index-xx.html se recharge après le clic, donc on lit la langue au chargement.
   const LANGS = [
-    {code:"fr", file:"index.html", flag:"flag-fr", label:"Français"},
+    {code:"fr", file:"index-fr.html", flag:"flag-fr", label:"Français"},
     {code:"ht", file:"index-ht.html", flag:"flag-ht", label:"Ayisyen"},
     {code:"en", file:"index-en.html", flag:"flag-en", label:"English"}
   ];
@@ -2875,6 +2934,35 @@ render();
     if(blocked){ e.preventDefault(); e.stopPropagation(); return false; }
   },true);
 })();
+</script>
+<script id="mobile-js">
+(function(){
+  var nav=document.querySelector('.tab-nav'); if(!nav) return;
+  var b=document.createElement('button');
+  b.type='button'; b.className='nav-burger'; b.setAttribute('aria-expanded','false');
+  b.innerHTML='<i aria-hidden="true">\u2630</i><span>'+(document.documentElement.lang==='ht'?'Meni':'Menu')+'</span>';
+  nav.insertBefore(b,nav.firstChild);
+  function set(o){nav.classList.toggle('menu-open',o);b.setAttribute('aria-expanded',o);
+    b.querySelector('i').textContent=o?'\u2715':'\u2630';
+    if(!o) nav.querySelectorAll('.nav-dropdown').forEach(function(d){d.classList.remove('open');});}
+  b.addEventListener('click',function(e){e.stopPropagation();set(!nav.classList.contains('menu-open'));});
+  nav.addEventListener('click',function(e){
+    if(e.target.closest('.dropdown-item,.dropdown-item-text,.tab-btn:not(.dropdown-toggle)')) set(false);
+  },true);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape') set(false);});
+})();
+(function(){
+  function all(){return document.querySelectorAll('#tooltip,#jm-tip,.ind-tip');}
+  function hide(){all().forEach(function(t){t.classList.remove('show');if(t.id!=='tooltip')t.style.display='none';});}
+  if(window.matchMedia('(hover: none)').matches){
+    document.addEventListener('touchstart',hide,{passive:true,capture:true});
+    window.addEventListener('scroll',hide,{passive:true});
+    document.addEventListener('click',function(e){
+      e.target.dispatchEvent(new MouseEvent('mousemove',{bubbles:true,clientX:e.clientX,clientY:e.clientY}));
+    });
+  }
+})();
+
 </script>
 </body>
 </html>
