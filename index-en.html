@@ -3,6 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="A safe and inclusive civic space for young Haitians in view of the transition to elections.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Youth Civic Space — Haiti">
+<meta property="og:description" content="A safe and inclusive civic space for young Haitians in view of the transition to elections.">
+<meta property="og:url" content="https://pbf-espace-civique.vercel.app/index-en.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://pbf-espace-civique.vercel.app/binuh-logo.png">
+<meta property="og:image:alt" content="United Nations">
+<meta name="twitter:card" content="summary_large_image">
 <title>PBF Youth Civic Space — Haiti</title>
 <style>
   :root{
@@ -616,7 +625,7 @@ select.filter-select:hover{border-color:var(--blue,#009EDB)}
     </button>
     <div class="mk-lang-panel" role="menu">
       <a href="index-ht.html" data-flag-class="flag-ht" lang="ht" hreflang="ht" role="menuitem"><span class="lang-flag flag-ht"></span><span>Ayisyen</span></a>
-      <a href="index.fr" data-flag-class="flag-fr" lang="fr" hreflang="fr" role="menuitem"><span class="lang-flag flag-fr"></span><span>Français</span></a>
+      <a href="index.html" data-flag-class="flag-fr" lang="fr" hreflang="fr" role="menuitem"><span class="lang-flag flag-fr"></span><span>Français</span></a>
     </div>
   </div></div>
 </div>
@@ -2531,7 +2540,7 @@ if(langDropdown){
   // Le drapeau affiché dépend de la PAGE actuelle (et non d'un clic) :
   // chaque fichier index-xx.html se recharge après le clic, donc on lit la langue au chargement.
   const LANGS = [
-    {code:"fr", file:"index.fr", flag:"flag-fr", label:"Français"},
+    {code:"fr", file:"index.html", flag:"flag-fr", label:"Français"},
     {code:"ht", file:"index-ht.html", flag:"flag-ht", label:"Ayisyen"},
     {code:"en", file:"index-en.html", flag:"flag-en", label:"English"}
   ];
@@ -2964,5 +2973,83 @@ render();
 })();
 
 </script>
+<style>
+#construction-banner{position:fixed;right:0;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;padding:16px 8px;background:rgba(211,32,32,.82);color:#fff;font:700 15px/1.2 system-ui,sans-serif;letter-spacing:.5px;border-radius:8px 0 0 8px;box-shadow:0 2px 10px rgba(0,0,0,.2);z-index:9999;pointer-events:none;animation:cb-float 3s ease-in-out infinite}
+@keyframes cb-float{0%,100%{margin-top:-6px}50%{margin-top:6px}}
+@media (max-width:900px){#construction-banner{font-size:12px;padding:10px 3px}}
+@media (prefers-reduced-motion:reduce){#construction-banner{animation:none}}
+@media print{#construction-banner{display:none}}
+</style>
+<div id="construction-banner" role="note">Site under construction!</div>
+<style>
+#draft-watermark{position:fixed;inset:0;z-index:9998;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='180'%3E%3Ctext x='120' y='100' text-anchor='middle' transform='rotate(-30 120 90)' font-family='Arial' font-weight='700' font-size='46' fill='%23808080' fill-opacity='.22'%3EDraft%3C/text%3E%3C/svg%3E") repeat;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+</style>
+<div id="draft-watermark" aria-hidden="true"></div>
+<style>
+#bot-btn{position:fixed;left:14px;bottom:14px;z-index:10000;background:#009EDB;color:#fff;border:0;border-radius:30px;padding:13px 18px;font:700 14px system-ui,sans-serif;box-shadow:0 3px 12px rgba(0,0,0,.3);cursor:pointer}
+#bot-box{position:fixed;left:14px;bottom:70px;z-index:10000;width:min(340px,calc(100vw - 28px));height:min(460px,70vh);display:flex;flex-direction:column;background:#fff;color:#1a1a1a;border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.3);overflow:hidden;font:14px/1.45 system-ui,sans-serif}
+#bot-box[hidden]{display:none}
+#bot-box header{display:flex;justify-content:space-between;align-items:center;background:#0F5C8C;color:#fff;padding:10px 14px;font-weight:700}
+#bot-box header button{background:none;border:0;color:#fff;font-size:20px;min-width:36px;min-height:36px;cursor:pointer}
+#bot-log{flex:1;overflow-y:auto;padding:12px}
+#bot-log p{margin:0 0 8px;padding:8px 11px;border-radius:10px;background:#EAF5FB;text-align:left}
+#bot-log p.me{background:#009EDB;color:#fff;margin-left:40px}
+#bot-log button{display:inline-block;margin:0 6px 6px 0;padding:7px 11px;background:#fff;color:#0F5C8C;border:1px solid #0F5C8C;border-radius:16px;font:13px system-ui,sans-serif;cursor:pointer}
+#bot-form{display:flex;gap:6px;padding:8px;border-top:1px solid #ddd}
+#bot-form input{flex:1;min-width:0;padding:9px;border:1px solid #bbb;border-radius:8px;font-size:16px}
+#bot-form button{background:#009EDB;color:#fff;border:0;border-radius:8px;padding:0 12px;cursor:pointer}
+</style>
+<button id="bot-btn" type="button" aria-expanded="false">Help</button>
+<div id="bot-box" role="dialog" aria-label="Site assistant" hidden><header><span>Site assistant</span><button type="button" aria-label="Close">✕</button></header><div id="bot-log" aria-live="polite"></div><form id="bot-form"><input type="text" placeholder="Your question…" aria-label="Your question…"><button>Send</button></form></div>
+<script>
+(function(){
+var F=[{"k": "projet project pwoje objectif objective objektif", "s": "accueil", "q": "What is the project?", "a": "It aims to build a safe and inclusive civic space for young Haitians in view of the transition to elections."}, {"k": "activite activity activities aktivite axe", "s": "accueil", "q": "Which activities?", "a": "Nine areas: peace clubs, campaigns, trust in journalism, sport for peace, voter registration, reporting platform, scholarships, MJSAC support and non-violent communication."}, {"k": "club klèb kleb ecole school lekol", "s": "clubs", "q": "Peace clubs", "a": "29 clubs in 29 schools, 785 students reached in 8 departments (April to December 2026)."}, {"k": "bourse scholarship bous universit inivesite", "s": "bourses", "q": "University scholarships", "a": "Financial support for higher education; 15 direct beneficiaries in 10 departments. See the Scholarships section."}, {"k": "signal report siyal violence vyolans danger danje urgence emergency ijans aide help ed abus abuse", "s": "signalement", "q": "Report an incident", "a": "This bot does not take reports or handle emergencies. If you are in danger, contact the police or someone you trust. See the Reporting platform section."}, {"k": "sport espo foot champion chanpyona", "s": "sport", "q": "Sport for peace", "a": "An intercommunal championship for inclusion and peace, with over 1,500 direct beneficiaries in one department."}, {"k": "journal jounal media medya desinform", "s": "jti", "q": "Journalism", "a": "Strengthening reliable information; 368 media outlets mapped in 9 departments."}, {"k": "elector elektoral election eleksyon inscription enskri regist vote", "s": "inscription", "q": "Voter registration", "a": "Raising youth awareness of voter registration: over 15,000 direct beneficiaries in 10 departments. You cannot register on this site."}, {"k": "finance fund finans partenaire partner patne qui who kiyes hcdh pnud undp ohchr", "s": "accueil", "q": "Who supports the project?", "a": "It is implemented by OHCHR and UNDP with support from the United Nations Peacebuilding Fund."}],T={"hi": "Pick a question or type your own. Do not share personal information.", "none": "I don’t have that answer. Try one of the suggested questions.", "go": "View section"},$=function(s){return document.querySelector(s)},btn=$('#bot-btn'),box=$('#bot-box'),log=$('#bot-log'),inp=$('#bot-form input');
+function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
+function add(tag,text,cls){var e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;if(tag==='button')e.type='button';log.appendChild(e);log.scrollTop=log.scrollHeight;return e;}
+function menu(){F.forEach(function(f){add('button',f.q).onclick=function(){reply(f,f.q);};});}
+function reply(f,q){add('p',q,'me');var p;
+  if(!f){p=add('p',T.none);menu();}else{p=add('p',f.a);add('button',T.go).onclick=function(){
+    var l=$(f.s==='accueil'?'.tab-btn[data-tab="accueil"]':'.dropdown-item[data-goto="'+f.s+'"]');toggle(false);if(l)l.click();};}
+  log.scrollTop=p.offsetTop-log.offsetTop-40;}
+function find(q){var w=norm(q).split(/[^a-z0-9]+/),best=null,n=0;F.forEach(function(f){
+  var s=norm(f.k).split(' ').filter(function(k){return w.some(function(x){return k.length<4?x===k:x.indexOf(k)===0;});}).length;
+  if(s>n||(s&&s===n&&f.s==='signalement')){n=s;best=f;}});return best;}
+function toggle(o){box.hidden=!o;btn.setAttribute('aria-expanded',o);}
+btn.onclick=function(){toggle(box.hidden);};
+$('#bot-box header button').onclick=function(){toggle(false);};
+$('#bot-form').onsubmit=function(e){e.preventDefault();var q=inp.value.trim();if(q){reply(find(q),q);inp.value='';}};
+add('p',T.hi);menu();
+})();
+</script>
+<style>
+#share-bar{position:fixed;right:8px;bottom:80px;z-index:9999;display:flex;flex-direction:column;gap:8px}
+#share-bar a,#share-bar button{width:42px;height:42px;border-radius:50%;border:0;display:flex;align-items:center;justify-content:center;color:#fff;font:700 13px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3);cursor:pointer;background:#009EDB}
+#share-bar #sh-wa{background:#128C4A}#share-bar #sh-fb{background:#1565C0}
+@media (max-height:560px){#share-bar{flex-direction:row;right:70px;bottom:12px}}
+@media print{#share-bar{display:none}}
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>#share-bar i{font-size:22px}</style>
+<div id="share-bar"><a id="sh-wa" target="_blank" rel="noopener" aria-label="Share on WhatsApp" title="Share on WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a><a id="sh-fb" target="_blank" rel="noopener" aria-label="Share on Facebook" title="Share on Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a><button id="sh-copy" type="button" aria-label="Copy link" title="Copy link">🔗</button></div>
+<script>
+(function(){
+  var u=location.href.split('#')[0],e=encodeURIComponent;
+  document.getElementById('sh-wa').href='https://wa.me/?text='+e(document.title+' '+u);
+  document.getElementById('sh-fb').href='https://www.facebook.com/sharer/sharer.php?u='+e(u);
+  var b=document.getElementById('sh-copy');
+  b.onclick=function(){
+    function manual(){window.prompt("Copy link",u);}
+    if(!navigator.clipboard) return manual();
+    navigator.clipboard.writeText(u).then(function(){b.textContent='✓';b.title="Link copied";b.setAttribute('aria-label',"Link copied");setTimeout(function(){b.textContent='🔗';b.title="Copy link";b.setAttribute('aria-label',"Copy link");},2000);},manual);
+  };
+})();
+</script>
+<style>
+#bot-btn{left:auto;right:14px;bottom:140px}
+#bot-box{left:auto;right:14px;bottom:196px;height:min(460px,calc(100vh - 210px))}
+@media (max-height:560px){#bot-box{bottom:14px;height:calc(100vh - 28px)}}
+#share-bar{right:auto;left:10px;bottom:14px}
+@media (max-height:560px){#share-bar{right:auto;left:10px;bottom:12px}}
+</style>
 </body>
 </html>
